@@ -2,6 +2,7 @@ use clap::Parser;
 
 pub(crate) mod utils;
 mod y2018;
+mod y2025;
 
 type Part = fn(&str) -> String;
 type Solution = (Part, Part);
@@ -21,6 +22,7 @@ fn main() -> std::io::Result<()> {
 
   let solution = match year {
     2018 => y2018::get(day),
+    2025 => y2025::get(day),
     _ => None,
   };
 
