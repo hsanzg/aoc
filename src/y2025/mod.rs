@@ -3,11 +3,13 @@ use crate::utils::str_sol;
 
 mod d1;
 mod d2;
+mod d3;
 
 pub fn get(day: u8) -> Option<Solution> {
   Some(match day {
     1 => str_sol!(d1::part_one, d1::part_two),
     2 => str_sol!(d2::part_one, d2::part_two),
+    3 => str_sol!(d3::part_one, d3::part_two),
     _ => return None,
   })
 }
