@@ -60,7 +60,7 @@ impl FromIterator<Interval> for IntervalSet {
 fn interval_set() {
   fn assert_items_eq(set: &IntervalSet, intervals: &[Interval]) {
     assert_eq!(set.iter().collect::<Vec<_>>(), intervals);
-  };
+  }
   let mut set = IntervalSet::new();
   assert_items_eq(&set, &[]);
   set.insert((0, 5));
