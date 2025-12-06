@@ -1,4 +1,7 @@
 #![feature(btree_cursors)]
+#![feature(array_windows)]
+#![feature(str_split_remainder)]
+
 use clap::Parser;
 
 pub(crate) mod utils;
