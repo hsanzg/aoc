@@ -1,3 +1,4 @@
+#![feature(btree_cursors)]
 use clap::Parser;
 
 pub(crate) mod utils;
