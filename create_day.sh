@@ -42,6 +42,14 @@ if ! grep -q "d$DAY $DAY" "$YEAR_MOD_FILE"; then
   sed -i "/^days!(/ s/);$/, d$DAY $DAY);/" "$YEAR_MOD_FILE"
 fi
 
+if command -v rustrover >/dev/null; then
+  # Apart from opening the new file that is to contain the solution,
+  # the following command also makes RustRover refresh its stale macro
+  # expansion cache, allowing it to recognize the new `y$YEAR::d$DAY`
+  # module.
+  rustrover "$DAY_MOD_FILE"
+fi
+
 INPUT_FILE="inputs/$YEAR/$DAY.txt"
 if [[ ! -f "$INPUT_FILE" && -v AOC_SESS_TOKEN ]]; then
   SRC_URL="https://adventofcode.com/$YEAR/day/$DAY/input"
