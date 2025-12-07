@@ -7,6 +7,7 @@ mod d3;
 mod d4;
 mod d5;
 mod d6;
+mod d7;
 
 pub fn get(day: u8) -> Option<Solution> {
   Some(match day {
@@ -16,6 +17,7 @@ pub fn get(day: u8) -> Option<Solution> {
     4 => str_sol!(d4::part_one, d4::part_two),
     5 => str_sol!(d5::part_one, d5::part_two),
     6 => str_sol!(d6::part_one, d6::part_two),
+    7 => str_sol!(d7::part_one, d7::part_two),
     _ => return None,
   })
 }
