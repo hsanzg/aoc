@@ -1,17 +1,3 @@
-use crate::Solution;
-use crate::utils::str_sol;
+use crate::utils::days;
 
-mod d1;
-mod d2;
-mod d3;
-mod d4;
-
-pub fn get(day: u8) -> Option<Solution> {
-  Some(match day {
-    1 => str_sol!(d1::part_one, d1::part_two),
-    2 => str_sol!(d2::part_one, d2::part_two),
-    3 => str_sol!(d3::part_one, d3::part_two),
-    4 => str_sol!(d4::part_one, d4::part_two),
-    _ => return None,
-  })
-}
+days!(d1 1, d2 2, d3 3, d4 4);

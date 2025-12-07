@@ -17,8 +17,24 @@ macro_rules! str_sol {
     sol_as_str
   }};
   ($part_one:path, $part_two:path) => {
-    (str_sol!($part_one), str_sol!($part_two))
+    (
+      crate::utils::str_sol!($part_one),
+      crate::utils::str_sol!($part_two),
+    )
   };
 }
 
-pub(crate) use str_sol;
+macro_rules! days {
+  ($($mod:ident $day:literal),+) => {
+    $(mod $mod;)*
+
+    pub fn get(day: u8) -> Option<crate::Solution> {
+      Some(match day {
+        $($day => crate::utils::str_sol!($mod::part_one, $mod::part_two),)*
+        _ => return None,
+      })
+    }
+  };
+}
+
+pub(crate) use {days, str_sol};

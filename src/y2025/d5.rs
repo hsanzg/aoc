@@ -1,3 +1,4 @@
+use crate::utils::parse_lines;
 use std::collections::BTreeSet;
 use std::ops::Bound;
 
@@ -127,11 +128,7 @@ fn parse_fresh(input: &str) -> (IntervalSet, &str) {
 
 pub fn part_one(input: &str) -> usize {
   let (fresh, avail) = parse_fresh(input);
-  avail
-    .lines()
-    .map(|id| id.parse().unwrap())
-    .filter(|&id| fresh.contains(id))
-    .count()
+  parse_lines(avail).filter(|&id| fresh.contains(id)).count()
 }
 
 pub fn part_two(input: &str) -> u64 {
