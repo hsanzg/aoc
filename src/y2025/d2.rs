@@ -66,10 +66,7 @@ pub fn part_two(input: &str) -> u64 {
     let mid = num.len() / 2;
     for part_len in (1..=mid).filter(|l| num.len() % l == 0) {
       let (head, tail) = num.split_at(part_len);
-      if (0..part_len)
-        .map(|i| tail.iter().skip(i).step_by(part_len).all(|&d| d == head[i]))
-        .all(|b| b)
-      {
+      if (0..part_len).all(|i| tail.iter().skip(i).step_by(part_len).all(|&d| d == head[i])) {
         return false;
       }
     }

@@ -4,7 +4,7 @@ where
   I::Item: Clone,
   J: Iterator + Clone,
 {
-  a.flat_map(move |x| b.clone().into_iter().map(move |y| (x.clone(), y)))
+  a.flat_map(move |x| b.clone().map(move |y| (x.clone(), y)))
 }
 
 type Diagram = Vec<Vec<bool>>;

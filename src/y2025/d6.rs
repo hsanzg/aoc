@@ -93,7 +93,7 @@ pub fn part_two(input: &str) -> u64 {
         .map(|op_ix| {
           (0..mat.num_rows)
             .map(|digit_pos| mat[(digit_pos, pr_ix)].as_bytes()[op_ix])
-            .filter(|&d| b'0' <= d && d <= b'9')
+            .filter(u8::is_ascii_digit)
             .map(|d| d - b'0')
             .fold(0, |num, d| num * 10 + d as u64)
         })
