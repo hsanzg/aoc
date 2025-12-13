@@ -1,6 +1,7 @@
 #![feature(btree_cursors)]
 #![feature(array_windows)]
 #![feature(str_split_remainder)]
+#![feature(file_buffered)]
 
 use clap::Parser;
 
