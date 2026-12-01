@@ -54,5 +54,5 @@ INPUT_FILE="inputs/$YEAR/$DAY.txt"
 if [[ ! -f "$INPUT_FILE" && -v AOC_SESS_TOKEN ]]; then
   SRC_URL="https://adventofcode.com/$YEAR/day/$DAY/input"
   SESS_COOKIE="session=$AOC_SESS_TOKEN"
-  curl --cookie "$SESS_COOKIE" --output "$INPUT_FILE" "$SRC_URL"
+  curl --cookie "$SESS_COOKIE" --create-dirs --output "$INPUT_FILE" "$SRC_URL"
 fi

@@ -1,13 +1,12 @@
 #![feature(btree_cursors)]
-#![feature(array_windows)]
 #![feature(str_split_remainder)]
-#![feature(file_buffered)]
 
 use clap::Parser;
 
 pub(crate) mod utils;
 mod y2018;
 mod y2025;
+pub mod y2026;
 
 type Part = fn(&str) -> String;
 type Solution = (Part, Part);
@@ -28,6 +27,7 @@ fn main() -> std::io::Result<()> {
   let solution = match year {
     2018 => y2018::get(day),
     2025 => y2025::get(day),
+    2026 => y2026::get(day),
     _ => None,
   };
 
